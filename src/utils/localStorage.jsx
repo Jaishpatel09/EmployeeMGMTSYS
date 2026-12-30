@@ -1,9 +1,8 @@
-
 const employees = [
     {
         "id": 1,
-        "firstName": "Arjun",
-        "email": "e@e.com",
+        "firstName": "Vinay Soni",
+        "email": "vinay@emp.com",
         "password": "123",
         "taskCounts": {
             "active": 2,
@@ -19,8 +18,8 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Update website",
                 "taskDescription": "Revamp the homepage design",
-                "taskDate": "2024-10-12",
-                "category": "Design" 
+                "taskDate": "2026-12-30",
+                "category": "Design"
             },
             {
                 "active": false,
@@ -29,7 +28,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Client meeting",
                 "taskDescription": "Discuss project requirements",
-                "taskDate": "2024-10-10",
+                "taskDate": "2026-12-26",
                 "category": "Meeting"
             },
             {
@@ -39,15 +38,15 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Fix bugs",
                 "taskDescription": "Resolve bugs reported in issue tracker",
-                "taskDate": "2024-10-14",
+                "taskDate": "2026-12-29",
                 "category": "Development"
             }
         ]
     },
     {
         "id": 2,
-        "firstName": "Sneha",
-        "email": "employee2@example.com",
+        "firstName": "Jatin Rao",
+        "email": "jatin@emp.com",
         "password": "123",
         "taskCounts": {
             "active": 1,
@@ -63,7 +62,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Database optimization",
                 "taskDescription": "Optimize queries for better performance",
-                "taskDate": "2024-10-11",
+                "taskDate": "2026-12-28",
                 "category": "Database"
             },
             {
@@ -73,15 +72,15 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Design new feature",
                 "taskDescription": "Create mockups for the new feature",
-                "taskDate": "2024-10-09",
+                "taskDate": "2026-12-24",
                 "category": "Design"
             }
         ]
     },
     {
         "id": 3,
-        "firstName": "Ravi",
-        "email": "employee3@example.com",
+        "firstName": "Anshul Gupta",
+        "email": "anshul@emp.com",
         "password": "123",
         "taskCounts": {
             "active": 2,
@@ -97,7 +96,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Prepare presentation",
                 "taskDescription": "Prepare slides for upcoming client presentation",
-                "taskDate": "2024-10-13",
+                "taskDate": "2026-12-30",
                 "category": "Presentation"
             },
             {
@@ -107,7 +106,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Code review",
                 "taskDescription": "Review the codebase for optimization",
-                "taskDate": "2024-10-12",
+                "taskDate": "2026-12-29",
                 "category": "Development"
             },
             {
@@ -117,15 +116,15 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Testing",
                 "taskDescription": "Test the latest build for bugs",
-                "taskDate": "2024-10-08",
+                "taskDate": "2026-12-22",
                 "category": "QA"
             }
         ]
     },
     {
         "id": 4,
-        "firstName": "Priya",
-        "email": "employee4@example.com",
+        "firstName": "Akash Thakur",
+        "email": "akash@emp.com",
         "password": "123",
         "taskCounts": {
             "active": 2,
@@ -141,7 +140,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Write documentation",
                 "taskDescription": "Update the project documentation",
-                "taskDate": "2024-10-13",
+                "taskDate": "2026-12-30",
                 "category": "Documentation"
             },
             {
@@ -151,15 +150,15 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Set up CI/CD",
                 "taskDescription": "Implement continuous integration pipeline",
-                "taskDate": "2024-10-11",
+                "taskDate": "2026-12-27",
                 "category": "DevOps"
             }
         ]
     },
     {
         "id": 5,
-        "firstName": "Karan",
-        "email": "employee5@example.com",
+        "firstName": "Biswajit Paul",
+        "email": "Biswajit@emp.com",
         "password": "123",
         "taskCounts": {
             "active": 2,
@@ -175,7 +174,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "UI redesign",
                 "taskDescription": "Redesign the user interface for better UX",
-                "taskDate": "2024-10-14",
+                "taskDate": "2026-12-30",
                 "category": "Design"
             },
             {
@@ -185,7 +184,7 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Deploy new build",
                 "taskDescription": "Deploy the latest build to production",
-                "taskDate": "2024-10-09",
+                "taskDate": "2026-12-23",
                 "category": "DevOps"
             },
             {
@@ -195,13 +194,12 @@ const employees = [
                 "failed": false,
                 "taskTitle": "Client feedback",
                 "taskDescription": "Gather feedback from clients after product launch",
-                "taskDate": "2024-10-12",
+                "taskDate": "2026-12-28",
                 "category": "Support"
             }
         ]
     }
 ];
-
 
 const admin = [{
     "id": 1,
@@ -209,13 +207,14 @@ const admin = [{
     "password": "123"
 }];
 
-export const setLocalStorage = ()=>{
-    localStorage.setItem('employees',JSON.stringify(employees))
-    localStorage.setItem('admin',JSON.stringify(admin))
+export const setLocalStorage = () => {
+    localStorage.setItem('employees', JSON.stringify(employees))
+    localStorage.setItem('admin', JSON.stringify(admin))
 }
-export const getLocalStorage = ()=>{
+
+export const getLocalStorage = () => {
     const employees = JSON.parse(localStorage.getItem('employees'))
     const admin = JSON.parse(localStorage.getItem('admin'))
 
-    return {employees,admin}
+    return { employees, admin }
 }

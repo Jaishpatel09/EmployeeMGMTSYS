@@ -1,22 +1,35 @@
 import React from 'react'
 
-const AcceptTask = ({data}) => {
-    console.log();
+const AcceptTask = ({ data, onStatusChange }) => {
   return (
-    <div className='flex-shrink-0 h-full w-[300px] p-5 bg-red-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>{data.category}</h3>
-                <h4 className='text-sm'>{data.taskDate}</h4>
+    <div className='flex-shrink-0 w-[280px] sm:w-[300px] min-h-[260px] p-5 rounded-2xl border border-yellow-500/30 bg-[#141414]/80 backdrop-blur-md flex flex-col justify-between transition-all duration-200 hover:border-yellow-500/60'>
+        <div>
+            <div className='flex justify-between items-center gap-2'>
+                <span className='bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 text-xs font-medium px-3 py-1 rounded-full'>
+                    {data.category}
+                </span>
+                <h4 className='text-xs text-gray-400'>{data.taskDate}</h4>
             </div>
-            <h2 className='mt-5 text-2xl font-semibold'>{data.taskTitle}</h2>
-            <p className='text-sm mt-2'>
+            <h2 className='mt-5 text-xl font-semibold text-white'>{data.taskTitle}</h2>
+            <p className='text-sm mt-2 text-gray-400 leading-relaxed'>
                 {data.taskDescription}
             </p>
-            <div className='flex justify-between mt-6 '>
-                <button className='bg-green-500 rounded font-medium py-1 px-2 text-xs'>Mark as Completed</button>
-                <button className='bg-red-500 rounded font-medium py-1 px-2 text-xs'>Mark as Failed</button>
-            </div>
         </div>
+        <div className='flex justify-between gap-2.5 mt-6'>
+            <button
+                onClick={() => onStatusChange(data.taskTitle, 'completed')}
+                className='flex-1 rounded-xl border border-emerald-500/30 bg-emerald-500/15 hover:bg-emerald-600 text-emerald-400 hover:text-white font-medium py-2 px-3 text-xs transition-all duration-200 active:scale-[0.98]'
+            >
+                Mark as Completed
+            </button>
+            <button
+                onClick={() => onStatusChange(data.taskTitle, 'failed')}
+                className='flex-1 rounded-xl border border-red-500/30 bg-red-500/15 hover:bg-red-600 text-red-400 hover:text-white font-medium py-2 px-3 text-xs transition-all duration-200 active:scale-[0.98]'
+            >
+                Mark as Failed
+            </button>
+        </div>
+    </div>
   )
 }
 
